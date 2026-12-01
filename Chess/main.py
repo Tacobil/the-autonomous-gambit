@@ -1,5 +1,13 @@
 # how to push code
-# git 
+# git add -A  
+# git commit -m "test"
+# git push
+
+# how to get code
+# git fetch
+# git pull
+
+# if error: call thitus
 
 GUI = True
 #import input skript
