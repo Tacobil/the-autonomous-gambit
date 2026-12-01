@@ -7,7 +7,11 @@
 # git fetch
 # git pull
 
+# how to revert code
+# git reset --hard
+
 # if error: call thitus
+########################## NEVER USE FORCE OR HARD ############################### 
 
 GUI = True
 #import input skript
