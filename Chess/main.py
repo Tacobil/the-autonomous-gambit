@@ -1,3 +1,6 @@
+# how to push code
+# git 
+
 GUI = True
 #import input skript
 board = [0,0,0,0]
