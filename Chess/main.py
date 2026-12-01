@@ -1,4 +1,5 @@
 # Fish stamp of approval 
+# >< *>
 
 # how to push code
 # git add -A  
@@ -12,7 +13,7 @@
 # how to revert code
 # git reset --hard
 
-# if error: call thitus
+# if error: call aNormalIdiot
 ########################## NEVER USE FORCE OR HARD ############################### 
 
 GUI = True
