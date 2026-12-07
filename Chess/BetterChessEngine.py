@@ -1,2 +1,5 @@
-#new chess
-class GameState:
+
+
+class Stock:
+    def __init__(self):
+        ...

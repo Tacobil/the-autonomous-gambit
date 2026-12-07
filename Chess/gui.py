@@ -1,10 +1,9 @@
-import ChessEngine
+import GameState as GameState
 import pygame
 
 WIDTH = HEIGHT = 512 # screen resolution
 DIMENSION = 8 # board dimension
 SQ_SIZE = WIDTH // DIMENSION # square size
-MAX_FPS = 15
 IMAGES = {}
 
 SQ_COLORS = (pygame.Color("white"), pygame.Color("gray"), pygame.Color("green"))
@@ -21,7 +20,7 @@ def run():
     clock = pygame.Clock()
     screen.fill("white")
     load_images()
-    gs = ChessEngine.GameState()
+    gs = GameState.GameState()
 
     running = True
     sq_selected = ()
@@ -48,7 +47,7 @@ def run():
                     player_clicks.append(sq_selected)
 
                 if len(player_clicks) == 2: # move piece
-                    move = ChessEngine.Move(player_clicks[0], player_clicks[1], gs.board)
+                    move = GameState.Move(player_clicks[0], player_clicks[1], gs.board)
                     for i in range(len(valid_moves)):
                         if move == valid_moves[i]:
                             gs.make_move(move, True)
