@@ -18,6 +18,8 @@
 
 from GameState import GameState, Move
 
+
+
 PIECE = {
     "None" : 0,
     "King" : 1,
@@ -31,54 +33,7 @@ PIECE = {
     "Black" : 16
 }
 
-# print(bin((PIECE["Pawn"] | PIECE["Black"]) >> 3)[2:])
-
-#           pieces turn castling-rights en-passant 
-START_FEN = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
-
-def load_position_from_fen(fen: str):
-    reference = {
-        'k' : PIECE["King"],
-        'p' : PIECE["Pawn"],
-        'n' : PIECE["Knight"],
-        'b' : PIECE["Bishop"],
-        'r' : PIECE["Rook"],
-        'q' : PIECE["Queen"]
-    }
-
-    board = [PIECE["None"]] * 64
-
-    file = 0
-    rank = 7
-
-    fen_board = fen.split(' ')[0]
-
-    for symbol in fen_board:
-        if symbol == "/":
-            if file != 8:
-                print("File mismatch")
-
-            file = 0
-            rank -= 1
-        elif symbol.isdigit():  
-            file += int(symbol)
-        elif symbol.isalpha():
-            piece_color = PIECE["White"] if symbol.islower() else PIECE["Black"]
-            piece_type = reference[symbol.lower()]
-            piece = piece_type | piece_color # Join piece color (C) and type (T): CCTTT
-
-            board[rank*8 + file] = piece
-            file += 1
-        else:
-            print("terrible code")
-
-    return board
-
-board = load_position_from_fen(START_FEN)
-
-white_to_move = START_FEN.split(' ')[1] == "w"
-
-gs = GameState(white_to_move)
+gs = GameState()
 
 GUI = True
 PLAYER_COLOR = PIECE["White"]
@@ -89,19 +44,26 @@ if GUI:
     import user_input
 
     sq_selected = None
+    last_move = None
     gui = Gui()
-    gui.update(board, ())
+    gui.update(gs.board, None, gs.get_legal_moves())
 
 def click(square):
     global sq_selected
+    global last_move
 
     if sq_selected == None: # select square
         sq_selected = square
+
     elif sq_selected == square: # deselect square
         sq_selected = None
     else: # make move
-        print("move made", sq_selected, square)
-        gs.make_move(Move(sq_selected, square, board), board)
+        
+        move = Move(sq_selected, square, gs.board)
+        if move in gs.get_legal_moves():
+            gs.make_move(move)
+            last_move = move
+            print("move made", sq_selected, square)
         sq_selected = None
 
 while GUI:
@@ -115,11 +77,13 @@ while GUI:
             square = gui.get_square(input_hash["mpos"])
             click(square)
 
-            gui.update(board, sq_selected)
+            gui.update(gs.board, sq_selected, gs.get_legal_moves(), last_move)
         
         if input_hash["undo"]:
-            gs.undo_move(board)
-            gui.update(board, sq_selected)
+            gs.undo_move()
+            last_move = gs.move_log[len(gs.move_log)-1] if len(gs.move_log) > 0 else None
+            
+            gui.update(gs.board, sq_selected, gs.get_legal_moves(), last_move)
     else:
         move = gs.generate_move(board)
         gs.make_move(move, board)
